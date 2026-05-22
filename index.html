@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WallFlow | HD Wallpapers</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-color: #ff005c;
+            --secondary-color: #8a2be2;
+            --bg-dark: #0f0c29;
+            --bg-gradient: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --text-color: #ffffff;
+            --text-muted: #b3b3b3;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            background-attachment: fixed;
+            color: var(--text-color);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .glow {
+            position: fixed;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(138, 43, 226, 0.3) 0%, rgba(0, 0, 0, 0) 70%);
+            top: -100px;
+            left: -100px;
+            z-index: -1;
+            animation: float 10s infinite alternate;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+            background: rgba(15, 12, 41, 0.8);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(to right, #ff005c, #8a2be2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 2px;
+        }
+
+        .search-box {
+            position: relative;
+            width: 300px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 10px 40px 10px 20px;
+            border-radius: 30px;
+            border: 1px solid var(--glass-border);
+            background: var(--glass-bg);
+            color: white;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .search-box input:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 15px rgba(255, 0, 92, 0.3);
+        }
+
+        .search-box i {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+        }
+
+        .hero {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            text-shadow: 0 5px 15px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        .filters {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+            padding: 0 20px;
+        }
+
+        .filter-btn {
+            padding: 8px 25px;
+            border-radius: 20px;
+            border: 1px solid var(--glass-border);
+            background: var(--glass-bg);
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--primary-color);
+            border-color: var(--primary-color);
+            box-shadow: 0 0 15px rgba(255, 0, 92, 0.4);
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            padding: 20px 50px 60px;
+        }
+
+        .card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+            transition: 0.4s;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .card-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: 0.4s;
+        }
+
+        .card:hover .card-image {
+            transform: scale(1.1);
+        }
+
+        .card-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: linear-gradient(transparent, rgba(0,0,0,0.9));
+            padding: 20px;
+            transform: translateY(100%);
+            transition: 0.4s;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card:hover .card-overlay {
+            transform: translateY(0);
+        }
+
+        .card-info h3 {
+            font-size: 1rem;
+            margin-bottom: 5px;
+        }
+
+        .card-info span {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .download-btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .download-btn:hover {
+            background: #fff;
+            color: #000;
+        }
+
+        .lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.95);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            transition: 0.3s;
+        }
+
+        .lightbox.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .lightbox-content {
+            max-width: 90%;
+            max-height: 90%;
+            box-shadow: 0 0 50px rgba(138, 43, 226, 0.5);
+            border-radius: 10px;
+        }
+
+        .close-lightbox {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            font-size: 2rem;
+            color: white;
+            cursor: pointer;
+            background: rgba(255,255,255,0.1);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            border-top: 1px solid var(--glass-border);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            background: rgba(0,0,0,0.3);
+        }
+
+        @media (max-width: 768px) {
+            header { padding: 15px 20px; flex-direction: column; gap: 15px; }
+            .search-box { width: 100%; }
+            .hero h1 { font-size: 2.5rem; }
+            .gallery { padding: 20px; grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="glow"></div>
+
+    <header>
+        <div class="logo">WALLFLOW</div>
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Search wallpapers...">
+            <i class="fas fa-search"></i>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h1>Curated HD Wallpapers</h1>
+        <p>Download ultra high resolution backgrounds for free.</p>
+    </section>
+
+    <div class="filters">
+        <button class="filter-btn active" onclick="filterImages('all')">All</button>
+        <button class="filter-btn" onclick="filterImages('cyber')">Cyber</button>
+        <button class="filter-btn" onclick="filterImages('nature')">Nature</button>
+        <button class="filter-btn" onclick="filterImages('abstract')">Abstract</button>
+    </div>
+
+    <div class="gallery" id="galleryGrid">
+    </div>
+
+    <div class="lightbox" id="lightbox">
+        <div class="close-lightbox" onclick="closeLightbox()">&times;</div>
+        <img src="" alt="Full View" class="lightbox-content" id="lightboxImg">
+    </div>
+
+    <footer>
+        <p>&copy; 2023 WallFlow. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        // ======================================================
+        // YAHAN APNE WALLPAPERS ADD KAREIN
+        // ======================================================
+        
+        const wallpapers = [
+            {
+                id: 1,
+                cat: 'cyber',
+                src: 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=600&q=80',
+                download: 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=1920&q=90',
+                title: 'Neon City Lights',
+                author: 'TechArt'
+            },
+            {
+                id: 2,
+                cat: 'nature',
+                src: 'https://images.unsplash.com/photo-1472214103451-9374bd1c798e?w=600&q=80',
+                download: 'https://images.unsplash.com/photo-1472214103451-9374bd1c798e?w=1920&q=90',
+                title: 'Misty Sunrise',
+                author: 'NatureLens'
+            },
+            {
+                id: 3,
+                cat: 'abstract',
+                src: 'https://images.unsplash.com/photo-1550684848-fac1c5b4e853?w=600&q=80',
+                download: 'https://images.unsplash.com/photo-1550684848-fac1c5b4e853?w=1920&q=90',
+                title: 'Liquid Gold',
+                author: 'AbstractFlow'
+            },
+            {
+                id: 4,
+                cat: 'cyber',
+                src: 'https://images.unsplash.com/photo-1535498730771-e735b998cd64?w=600&q=80',
+                download: 'https://images.unsplash.com/photo-1535498730771-e735b998cd64?w=1920&q=90',
+                title: 'Cyber Grid',
+                author: 'FutureTech'
+            },
+            {
+                id: 5,
+                cat: 'nature',
+                src: 'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=600&q=80',
+                download: 'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1920&q=90',
+                title: 'Forest Sunlight',
+                author: 'GreenWorld'
+            },
+            {
+                id: 6,
+                cat: 'abstract',
+                src: 'https://images.unsplash.com/photo-1579546929518-9e396f3cc809?w=600&q=80',
+                download: 'https://images.unsplash.com/photo-1579546929518-9e396f3cc809?w=1920&q=90',
+                title: 'Gradient Dream',
+                author: 'ColorArt'
+            },
+            {
+                id: 7,
+                cat: 'cyber',
+                src: 'https://images.unsplash.com/photo-1515630278258-407f664989d2?w=600&q=80',
+                download: 'https://images.unsplash.com/photo-1515630278258-407f664989d2?w=1920&q=90',
+                title: 'Vapor Sunset',
+                author: 'RetroWave'
+            },
+            {
+                id: 8,
+                cat: 'nature',
+                src: 'https://images.unsplash.com/photo-1501854140884-074cf2b2b3af?w=600&q=80',
+                download: 'https://images.unsplash.com/photo-1501854140884-074cf2b2b3af?w=1920&q=90',
+                title: 'Mountain Lake',
+                author: 'EarthViews'
+            }
+        ];
+
+        const galleryGrid = document.getElementById('galleryGrid');
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightboxImg');
+        const searchInput = document.getElementById('searchInput');
+
+        // Render Gallery
+        function renderGallery(data) {
+            galleryGrid.innerHTML = '';
+            data.forEach(img => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `
+                    <img src="${img.src}" alt="${img.title}" class="card-image" onclick="openLightbox('${img.src}')">
+                    <div class="card-overlay">
+                        <div class="card-info">
+                            <h3>${img.title}</h3>
+                            <span>${img.author}</span>
+                        </div>
+                        <a href="${img.download}" download="${img.title}.jpg" class="download-btn">
+                            <i class="fas fa-download"></i> Download
+                        </a>
+                    </div>
+                `;
+                galleryGrid.appendChild(card);
+            });
+        }
+
+        // Filter Function
+        function filterImages(category) {
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            if (category === 'all') {
+                renderGallery(wallpapers);
+            } else {
+                const filtered = wallpapers.filter(img => img.cat === category);
+                renderGallery(filtered);
+            }
+        }
+
+        // Search Function
+        searchInput.addEventListener('input', (e) => {
+            const searchTerm = e.target.value.toLowerCase();
+            const filtered = wallpapers.filter(img => 
+                img.title.toLowerCase().includes(searchTerm) || 
+                img.cat.toLowerCase().includes(searchTerm)
+            );
+            renderGallery(filtered);
+        });
+
+        // Lightbox Functions
+        function openLightbox(src) {
+            lightboxImg.src = src;
+            lightbox.classList.add('active');
+        }
+
+        function closeLightbox() {
+            lightbox.classList.remove('active');
+        }
+
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) {
+                closeLightbox();
+            }
+        });
+
+        // Initial Load
+        renderGallery(wallpapers);
+    </script>
+</body>
+</html>
